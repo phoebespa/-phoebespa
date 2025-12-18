@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>菲比美顏 - 肌泌鉑金賦活課程 Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+        Selected Palette: "Gentle Platinum & Milk Tea" (溫柔白金奶茶色調)
+        Primary Dark: #44403c (Stone 700 - Warm Grey)
+        Milk Tea Accent: #c8ad93 (Classic Milk Tea)
+        Champagne Gold: #e6cfb3 (Soft Gold)
+        Platinum Grey: #e5e5e5 (Silver)
+        Background: #fafaf9 (Stone 50 - Off White)
+        Text: #57534e (Stone 600)
+     -->
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #fafaf9; /* Stone 50 */
+            color: #57534e; /* Stone 600 */
+        }
+        
+        /* Chart Container Styling Rules */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        /* Card Styles - Softer borders */
+        .info-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); /* Lighter shadow */
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-top: 4px solid #c8ad93; /* Milk Tea Color */
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e7e5e4; /* Stone 200 */
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-stone-50">
+
+    <!-- Header Section - Changed to Warm Dark Grey -->
+    <header class="bg-[#4a453e] text-white py-12 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-[#e6cfb3] font-bold tracking-widest uppercase mb-2">Phoebespa 菲比美顏</p>
+            <h1 class="text-3xl md:text-5xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-[#e5e7eb] via-[#e6cfb3] to-[#d6c0b3]">
+                肌泌鉑金賦活課程
+            </h1>
+            <h2 class="text-xl md:text-2xl text-stone-300 font-light">
+                Platinum Revitalization Treatment
+            </h2>
+            <div class="mt-8 flex justify-center space-x-4">
+                <span class="px-4 py-2 bg-[#c8ad93] text-white rounded-full text-sm font-semibold shadow-md tracking-wide">極緻賦活</span>
+                <span class="px-4 py-2 bg-[#a8a29e] text-white rounded-full text-sm font-semibold shadow-md tracking-wide">外泌體導入</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Section 1: Introduction & Value Proposition -->
+        <div class="md:col-span-2">
+            <!-- Changed border color to Milk Tea -->
+            <div class="bg-white rounded-lg shadow-sm p-8 border-l-8 border-[#c8ad93]">
+                <h3 class="text-2xl font-bold text-stone-700 mb-4">課程總覽 Overview</h3>
+                <p class="text-lg text-stone-600 leading-relaxed mb-6">
+                    這是一套專為肌膚深層賦活設計的頂級課程，完美結合<span class="font-bold text-[#b08d74]">杏仁酸角質調理</span>、<span class="font-bold text-[#a8a29e]">積雪草外泌體</span>與頂級修復成分<span class="font-bold text-[#c8ad93]">C-PDRN (鮭魚DNA)</span>。
+                    <br><br>
+                    全程不僅透過儀器深層導入與專業手技按摩，更搭配<span class="font-bold text-stone-800">頂級魚子醬面膜</span>進行封存，富含珍稀微量元素與胺基酸，能撫平細紋、注入滿滿彈力，使肌膚重現細緻柔滑與緊緻光澤。
+                </p>
+                
+                <!-- New Recommendation Block - Softer Blue/Grey -->
+                <div class="bg-[#f5f5f4] p-4 rounded-lg border border-stone-200 flex items-start shadow-sm">
+                    <span class="text-2xl mr-3">💡</span>
+                    <div>
+                        <h4 class="font-bold text-stone-700 text-base mb-1">特別推薦 Recommended For</h4>
+                        <p class="text-stone-600">
+                            除了追求極致保養與<span class="font-bold text-[#be8a78]">雷射術後修護</span>的客戶，本課程也非常適合在意<span class="font-bold text-stone-800">老化鬆弛、希望能提升臉部緊緻度</span>的熟齡肌膚。C-PDRN 與外泌體能加速修復，找回肌膚的年輕支撐力。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Pricing Analysis (Bar Chart) -->
+        <div class="info-card md:col-span-1">
+            <h3 class="text-xl font-bold text-stone-700 mb-2">超值體驗價格 Price Comparison</h3>
+            <p class="text-sm text-stone-500 mb-6">
+                本課程提供極具吸引力的新客首購優惠。下圖顯示了原價與首購價的差異，為您省下大幅預算。
+            </p>
+            <div class="chart-container">
+                <canvas id="priceChart"></canvas>
+            </div>
+            <div class="mt-4 text-center">
+                <p class="text-sm font-bold text-[#c8ad93]">首購現省 $1,920 (約 55% OFF)</p>
+            </div>
+        </div>
+
+        <!-- Section 3: Expected Efficacy (Radar Chart) -->
+        <div class="info-card md:col-span-1">
+            <h3 class="text-xl font-bold text-stone-700 mb-2">預期肌膚改善 Efficacy Profile</h3>
+            <p class="text-sm text-stone-500 mb-6">
+                透過下方的肌膚分析圖，您可以直觀地看見課程帶來的全方位改變——從深層保濕到透亮光澤，一次滿足您對完美膚質的期待。
+            </p>
+            <div class="chart-container">
+                <canvas id="radarChart"></canvas>
+            </div>
+            <div class="mt-4 flex justify-center gap-4 text-xs text-stone-400">
+                <span>*模擬數據僅供參考</span>
+            </div>
+        </div>
+
+        <!-- Section 4: Treatment Roadmap (Vertical Timeline) -->
+        <div class="md:col-span-2 bg-[#f3f0eb] rounded-xl p-8 shadow-inner">
+            <div class="text-center mb-10">
+                <h3 class="text-3xl font-bold text-[#5c5552]">9步驟極致賦活之旅</h3>
+                <p class="text-[#a8a29e] mt-2">The 9-Step Process</p>
+            </div>
+
+            <div class="relative">
+                <!-- Vertical Line -->
+                <div class="timeline-line hidden md:block bg-[#d6c0b3]"></div>
+
+                <div class="space-y-8">
+                    
+                    <!-- Steps 1-3 -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1 text-right pr-0 md:pr-12">
+                            <h4 class="text-xl font-bold text-[#8a817c]">STEP 1-3: 淨化與調理</h4>
+                            <p class="text-stone-600">溫和卸除彩妝(含頸部)，使用玫瑰水潤調理，喚醒肌膚。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-stone-200 text-stone-600 text-xs rounded-full">清潔</span>
+                        </div>
+                        <div class="order-1 md:order-2 flex justify-center md:justify-start pl-0 md:pl-12">
+                            <div class="w-16 h-16 bg-white border-4 border-[#c8ad93] rounded-full flex items-center justify-center text-3xl shadow-lg text-[#c8ad93]">
+                                💧
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-1 md:order-1 flex justify-center md:justify-end pr-0 md:pr-12">
+                            <div class="w-16 h-16 bg-white border-4 border-[#e6cfb3] rounded-full flex items-center justify-center text-3xl shadow-lg text-[#e6cfb3]">
+                                ✨
+                            </div>
+                        </div>
+                        <div class="order-2 md:order-2 text-left pl-0 md:pl-12">
+                            <h4 class="text-xl font-bold text-[#bfa094]">STEP 4: 杏仁酸角質調理</h4>
+                            <p class="text-stone-600">溫和代謝老廢角質，重現細緻柔滑膚觸，提升吸收力。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-[#f5ebe0] text-[#8d7b68] text-xs rounded-full">角質調理</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1 text-right pr-0 md:pr-12">
+                            <h4 class="text-xl font-bold text-[#8a817c]">STEP 5: 手工淨化</h4>
+                            <p class="text-stone-600">專業手工粉刺淨化，搭配舒緩淨膚粉刺露，深層潔淨毛孔。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-stone-200 text-stone-600 text-xs rounded-full">毛孔清潔</span>
+                        </div>
+                        <div class="order-1 md:order-2 flex justify-center md:justify-start pl-0 md:pl-12">
+                            <div class="w-16 h-16 bg-white border-4 border-[#c8ad93] rounded-full flex items-center justify-center text-3xl shadow-lg text-[#c8ad93]">
+                                🧤
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 6 (CORE) -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-1 md:order-1 flex justify-center md:justify-end pr-0 md:pr-12">
+                            <div class="w-20 h-20 bg-gradient-to-br from-[#e6cfb3] to-[#c8ad93] rounded-full flex items-center justify-center text-4xl shadow-xl border-4 border-white text-white">
+                                🧬
+                            </div>
+                        </div>
+                        <div class="order-2 md:order-2 text-left pl-0 md:pl-12">
+                            <h4 class="text-2xl font-bold text-[#5c5552]">STEP 6: 奢華深層導入 (核心)</h4>
+                            <p class="text-stone-600 font-medium">使用珍沁璀璨安瓶 (積雪草外泌體精華)，透過儀器深層導入，密集滋養。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-[#c8ad93] text-white text-xs rounded-full shadow">核心步驟</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 7 -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1 text-right pr-0 md:pr-12">
+                            <h4 class="text-xl font-bold text-[#8a817c]">STEP 7: 潤澤按摩</h4>
+                            <p class="text-stone-600">外泌體乳霜 + 皙白保濕霜，搭配<span class="font-bold text-[#c8ad93]">頭部、肩頸、手部</span>放鬆按摩，鎖水並促進循環。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-stone-200 text-stone-600 text-xs rounded-full">按摩</span>
+                        </div>
+                        <div class="order-1 md:order-2 flex justify-center md:justify-start pl-0 md:pl-12">
+                            <div class="w-16 h-16 bg-white border-4 border-[#c8ad93] rounded-full flex items-center justify-center text-3xl shadow-lg text-[#c8ad93]">
+                                💆‍♀️
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 8 -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-1 md:order-1 flex justify-center md:justify-end pr-0 md:pr-12">
+                            <div class="w-16 h-16 bg-white border-4 border-[#e6cfb3] rounded-full flex items-center justify-center text-3xl shadow-lg text-[#bfa094]">
+                                🐟
+                            </div>
+                        </div>
+                        <div class="order-2 md:order-2 text-left pl-0 md:pl-12">
+                            <h4 class="text-xl font-bold text-[#bfa094]">STEP 8: 頂級封存</h4>
+                            <p class="text-stone-600">厚敷頂級魚子醬面膜，深度滋養，使肌膚觸感柔嫩絲滑。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-[#f5ebe0] text-[#8d7b68] text-xs rounded-full">面膜護理</span>
+                        </div>
+                    </div>
+
+                    <!-- Step 9 -->
+                    <div class="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1 text-right pr-0 md:pr-12">
+                            <h4 class="text-xl font-bold text-[#a8a29e]">STEP 9: 防護與完結</h4>
+                            <p class="text-stone-600">基礎保養（化妝水、精華、乳霜、防曬），完美鎖水。</p>
+                            <span class="inline-block mt-2 px-3 py-1 bg-stone-200 text-stone-600 text-xs rounded-full">完結</span>
+                        </div>
+                        <div class="order-1 md:order-2 flex justify-center md:justify-start pl-0 md:pl-12">
+                            <div class="w-16 h-16 bg-white border-4 border-stone-300 rounded-full flex items-center justify-center text-3xl shadow-lg text-stone-400">
+                                🛡️
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Time Distribution -->
+        <div class="info-card md:col-span-1">
+            <h3 class="text-xl font-bold text-stone-700 mb-2">課程時間分配 Time Allocation</h3>
+            <p class="text-sm text-stone-500 mb-6">
+                我們將時間精準分配於清潔、核心護理與放鬆滋養，確保每一分鐘都為肌膚帶來最大效益。
+            </p>
+            <div class="chart-container">
+                <canvas id="timeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Section 6: Key Ingredients (Enhanced Grid Layout) -->
+        <div class="md:col-span-2 bg-white rounded-xl shadow-md p-8 border-t-4 border-[#c8ad93]">
+            <h3 class="text-2xl font-bold text-stone-700 mb-8 text-center">核心成分大解密 Powerful Ingredients</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Ingredient 1: Mandelic Acid -->
+                <div class="bg-[#fafaf9] p-6 rounded-lg border border-[#e7e5e4] hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-[#f5ebe0] text-[#bfa094] rounded-full flex items-center justify-center text-2xl mb-4">🍋</div>
+                    <h4 class="font-bold text-lg text-stone-700 mb-2">杏仁酸</h4>
+                    <p class="text-sm text-stone-400">Mandelic Acid</p>
+                    <hr class="my-3 border-stone-200">
+                    <p class="text-sm text-stone-600">溫和代謝老廢角質，淨化毛孔，使肌膚重現透亮光澤。</p>
+                </div>
+
+                <!-- Product 1: Caviar Mask -->
+                <div class="bg-[#fafaf9] p-6 rounded-lg border border-[#e7e5e4] hover:shadow-md transition col-span-1 lg:col-span-2">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-[#44403c] text-[#e6cfb3] rounded-full flex items-center justify-center text-2xl mr-4">⚫</div>
+                        <div>
+                            <h4 class="font-bold text-lg text-stone-700">魚子醬面膜</h4>
+                            <p class="text-sm text-stone-400">Caviar Mask</p>
+                        </div>
+                    </div>
+                    <hr class="my-3 border-stone-200">
+                    <ul class="text-sm text-stone-600 space-y-2 list-disc list-inside">
+                        <li><span class="font-bold text-stone-700">魚子精華：</span>天然抗老成分，富含大量胺基酸、維他命與微量元素，能活化並修復肌膚。</li>
+                        <li><span class="font-bold text-stone-700">黃金藻：</span>來自海洋的活性成分，被喻為「皺紋填補劑」，具類膠原效能，淡化細紋、緊緻肌膚。</li>
+                    </ul>
+                </div>
+
+                <!-- Product 2: Exosome Ampoule -->
+                <div class="bg-[#f5f5f4] p-6 rounded-lg border border-stone-200 hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-white text-[#c8ad93] rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm">💧</div>
+                    <h4 class="font-bold text-lg text-stone-700 mb-2">外泌體精華安瓶</h4>
+                    <p class="text-sm text-stone-400">Exosome Ampoule</p>
+                    <hr class="my-3 border-stone-300">
+                    <div class="text-sm text-stone-600 space-y-1">
+                        <p>• <span class="font-bold">修復：</span>積雪草外泌體、光采泌、牛奶蛋白</p>
+                        <p>• <span class="font-bold">保濕：</span>鎖水磁石、玻尿酸、維他命B5</p>
+                        <p>• <span class="font-bold">潤澤：</span>尿囊素、聚麩胺酸</p>
+                    </div>
+                </div>
+
+                <!-- Product 3: Exosome Cream -->
+                <div class="bg-[#fffbf0] p-6 rounded-lg border border-[#f3e9d2] hover:shadow-md transition">
+                    <div class="w-12 h-12 bg-white text-[#bfa094] rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm">🧴</div>
+                    <h4 class="font-bold text-lg text-stone-700 mb-2">外泌體精華乳霜</h4>
+                    <p class="text-sm text-stone-400">Exosome Cream</p>
+                    <hr class="my-3 border-[#e6cfb3]">
+                    <div class="text-sm text-stone-600 space-y-1">
+                        <p>• <span class="font-bold">再生：</span>鮭魚C-PDRN、積雪草外泌體</p>
+                        <p>• <span class="font-bold">亮白：</span>光采泌、牛奶蛋白</p>
+                        <p>• <span class="font-bold">鎖水：</span>鎖水磁石、玻尿酸、維他命B5、尿囊素</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-[#4a453e] text-white py-12">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center text-center md:text-left">
+                
+                <!-- Brand & Contact Info -->
+                <div>
+                    <p class="text-[#e6cfb3] font-bold text-xl mb-2">菲比美顏 Phoebespa</p>
+                    <p class="text-stone-300 mb-6">立即預約，體驗鉑金級的肌膚呵護。</p>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-center md:justify-start space-x-3">
+                            <span class="bg-[#c8ad93] p-2 rounded-full text-white text-xs">📞</span>
+                            <a href="tel:0972295925" class="text-xl font-bold text-white hover:text-[#e6cfb3] transition">0972-295-925</a>
+                        </div>
+                        <p class="text-sm text-stone-400">歡迎來電或透過 Line 預約諮詢</p>
+                    </div>
+                </div>
+
+                <!-- QR Code Section -->
+                <div class="flex flex-col items-center md:items-end">
+                    <div class="bg-white p-3 rounded-xl shadow-lg max-w-[200px]">
+                        <!-- Placeholder for User's Uploaded QR Code -->
+                        <div class="aspect-square w-full bg-stone-100 rounded flex items-center justify-center overflow-hidden">
+                             <!-- QR Code Image Placeholder -->
+                             <img src="qrcode.jpg" alt="菲比美顏官方 Line QR Code" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                             <!-- Fallback Text -->
+                             <div class="hidden w-36 h-36 text-stone-400 text-xs text-center flex-col justify-center items-center p-2">
+                                <span>請放置 QR Code 圖片</span>
+                                <span class="text-[10px] mt-1">(qrcode.jpg)</span>
+                             </div>
+                        </div>
+                    </div>
+                    <p class="mt-3 text-[#e6cfb3] font-bold text-sm">掃描加入官方 Line</p>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-stone-600 text-center">
+                <div class="inline-flex gap-2">
+                    <span class="text-xs text-stone-500 border border-stone-600 px-2 py-1 rounded">No SVG used</span>
+                    <span class="text-xs text-stone-500 border border-stone-600 px-2 py-1 rounded">No Mermaid JS used</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Utility: Label Wrapping
+        function formatLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // Shared Tooltip Configuration
+        const sharedTooltipConfig = {
+            backgroundColor: 'rgba(68, 64, 60, 0.9)', // Stone 700
+            titleColor: '#e6cfb3',
+            bodyColor: '#fff',
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // Shared Chart Options
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: { family: "'Noto Sans TC', sans-serif" },
+                        color: '#57534e', // Stone 600
+                        padding: 20
+                    }
+                },
+                tooltip: sharedTooltipConfig
+            }
+        };
+
+        // 1. Price Comparison Chart (Bar) - Updated Colors
+        const ctxPrice = document.getElementById('priceChart').getContext('2d');
+        new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: ['原價 Original', '新上市首購價 Launch Special'],
+                datasets: [{
+                    label: '價格 (NTD)',
+                    data: [3500, 1580],
+                    backgroundColor: [
+                        'rgba(168, 162, 158, 0.5)', // Stone 400 (Grey)
+                        'rgba(200, 173, 147, 0.9)'  // Milk Tea Color (Highlight)
+                    ],
+                    borderColor: [
+                        'rgba(168, 162, 158, 1)',
+                        'rgba(200, 173, 147, 1)'
+                    ],
+                    borderWidth: 1,
+                    barPercentage: 0.6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: { display: false },
+                        ticks: { color: '#78716c' }
+                    },
+                    y: {
+                        grid: { display: false },
+                        ticks: { 
+                            font: { weight: 'bold', size: 14 },
+                            color: '#57534e'
+                        }
+                    }
+                }
+            }
+        });
+
+        // 2. Efficacy Radar Chart - Updated Colors
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: ['保濕度 Hydration', '光澤感 Glow', '細緻度 Texture', '潔淨度 Clarity', '吸收力 Absorption'],
+                datasets: [{
+                    label: '課程後預期提升 Expected Effect',
+                    data: [90, 85, 88, 92, 85],
+                    fill: true,
+                    backgroundColor: 'rgba(230, 207, 179, 0.4)', // Champagne Gold transparent
+                    borderColor: 'rgba(200, 173, 147, 1)',      // Milk Tea
+                    pointBackgroundColor: 'rgba(200, 173, 147, 1)',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: 'rgba(200, 173, 147, 1)'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(168, 162, 158, 0.2)' },
+                        grid: { color: 'rgba(168, 162, 158, 0.2)' },
+                        pointLabels: {
+                            font: { size: 12, family: "'Noto Sans TC', sans-serif" },
+                            color: '#57534e'
+                        },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false }
+                    }
+                }
+            }
+        });
+
+        // 3. Time Allocation Doughnut Chart - Updated Colors
+        const ctxTime = document.getElementById('timeChart').getContext('2d');
+        new Chart(ctxTime, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    formatLabel('清潔與準備 Cleaning & Prep'), 
+                    formatLabel('角質與粉刺 Exfoliation & Extraction'), 
+                    formatLabel('深層導入與按摩 Core Treatment & Massage'), 
+                    formatLabel('面膜封存 Masking')
+                ],
+                datasets: [{
+                    label: '時間佔比 (Est.)',
+                    data: [15, 25, 30, 20],
+                    backgroundColor: [
+                        '#e5e5e5', // Platinum Grey
+                        '#d6c0b3', // Soft Beige
+                        '#c8ad93', // Milk Tea (Core)
+                        '#57534e'  // Stone 600 (Dark)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                cutout: '60%',
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: {
+                        position: 'right',
+                        labels: { boxWidth: 12, color: '#57534e' }
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
